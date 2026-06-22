@@ -10,9 +10,12 @@ def load_raw_to_duckdb():
 
     for name in ["matches", "standings", "teams"]:
         files = glob.glob(f"data/raw/{name}/**/*.json", recursive=True)
-        if not files:
+        all_dirs = glob.glob(f"data/raw/{name}/ingest_date=*")
+        if not all_dirs:
             print(f"No files found for {name}, skipping.")
             continue
+        latest_dir = max(all_dirs)  # picks the most recent date folder
+        files = glob.glob(f"{latest_dir}/*.json")
         con.execute(f"""
             CREATE OR REPLACE TABLE raw.{name} AS
             SELECT * FROM read_json_auto({files!r}, union_by_name=true, maximum_object_size=20000000);

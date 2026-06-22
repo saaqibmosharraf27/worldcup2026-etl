@@ -1,4 +1,5 @@
 .env
 .venv/
-data/
+data/raw/
+!data/warehouse.duckdb
 logs/
